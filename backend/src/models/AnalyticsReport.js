@@ -1,0 +1,3 @@
+const mongoose = require('mongoose')
+const AnalyticsSchema = new mongoose.Schema({ reportDate:{type:Date,default:Date.now}, startDate:Date, endDate:Date, totalOrders:Number, totalRevenue:Number, avgOrderValue:Number, topProducts:[{productId:mongoose.Schema.Types.ObjectId,name:String,revenue:Number,quantity:Number}], topCustomers:[{customerId:mongoose.Schema.Types.ObjectId,name:String,revenue:Number}], regionWiseStats:[{region:String,orders:Number,revenue:Number}], categoryWiseStats:[{category:String,revenue:Number,orders:Number}], createdAt:{type:Date,default:Date.now} })
+module.exports = mongoose.models.AnalyticsReport || mongoose.model('AnalyticsReport', AnalyticsSchema)

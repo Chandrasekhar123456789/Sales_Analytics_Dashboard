@@ -1,0 +1,1 @@
+const mongoose=require('mongoose');const CustomerSchema=new mongoose.Schema({name:String,email:String,phone:String,region:String,customerType:String,createdAt:{type:Date,default:Date.now}});module.exports=mongoose.models.Customer||mongoose.model('Customer',CustomerSchema)

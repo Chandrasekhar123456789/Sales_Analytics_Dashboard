@@ -1,0 +1,5 @@
+import useSWR from 'swr'
+import API from '../lib/api'
+import { Container, Typography, Paper, Table, TableBody, TableCell, TableHead, TableRow } from '@mui/material'
+const fetcher = url => API.get(url, { headers: { Authorization: localStorage.getItem('token') ? `Bearer ${localStorage.getItem('token')}` : '' } }).then(r=>r.data)
+export default function Reports(){ const { data } = useSWR('/reports', fetcher); const reports = data?.reports || []; return (<Container className='container'><Typography variant='h4' my={2}>Reports History</Typography><Paper><Table><TableHead><TableRow><TableCell>Report Date</TableCell><TableCell>Range</TableCell><TableCell>Orders</TableCell><TableCell>Revenue</TableCell></TableRow></TableHead><TableBody>{reports.map(r=>(<TableRow key={r._id}><TableCell>{new Date(r.reportDate).toLocaleString()}</TableCell><TableCell>{new Date(r.startDate).toLocaleDateString()} - {new Date(r.endDate).toLocaleDateString()}</TableCell><TableCell>{r.totalOrders}</TableCell><TableCell>₹{r.totalRevenue?.toFixed(2)}</TableCell></TableRow>))}</TableBody></Table></Paper></Container>) }

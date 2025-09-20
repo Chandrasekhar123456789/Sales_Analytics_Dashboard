@@ -1,0 +1,4 @@
+import { useState } from 'react'
+import API from '../lib/api'
+import { Container, Paper, TextField, Button, Typography } from '@mui/material'
+export default function Login(){ const [email,setEmail]=useState('admin@shanture.com'), [password,setPassword]=useState('password123'); const login=async()=>{ try{ const res=await API.post('/auth/login',{ email, password }); localStorage.setItem('token', res.data.token); alert('Logged in as '+res.data.user.role); window.location='/' }catch(err){ alert(err.response?.data?.error||err.message) } } return (<Container className='container'><Paper sx={{p:2}}><Typography variant='h5'>Login</Typography><TextField label='Email' fullWidth value={email} onChange={e=>setEmail(e.target.value)} sx={{my:1}} /><TextField label='Password' type='password' fullWidth value={password} onChange={e=>setPassword(e.target.value)} sx={{my:1}} /><Button variant='contained' onClick={login}>Login</Button></Paper></Container>) }
